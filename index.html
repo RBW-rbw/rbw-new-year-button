@@ -15,12 +15,16 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
 .ny-moon{position:absolute;top:24px;right:34px;width:34px;height:34px;border-radius:50%;background:#f7f3d8;box-shadow:0 0 26px rgba(255,244,190,.85)}
 .ny-board{position:absolute;top:14px;left:50%;z-index:5;text-align:center;opacity:0;transform:translate(-50%,46px) scale(.15) rotate(-7deg);pointer-events:none}
 .ny-board{will-change:transform,opacity}.ny-wrap.open .ny-board{animation:ny-pop .9s cubic-bezier(.2,1.55,.36,1) .45s forwards}
-@keyframes ny-pop{0%{opacity:0;transform:translate(-50%,46px) scale(.15) rotate(-7deg)}55%{opacity:1;transform:translate(-50%,-8px) scale(1.18) rotate(2deg)}78%{opacity:1;transform:translate(-50%,3px) scale(.96) rotate(-1deg)}100%{opacity:1;transform:translate(-50%,0) scale(1) rotate(0deg)}}
+@keyframes ny-pop{0%{opacity:0;transform:translate(-50%,46px) scale(.15) rotate(-7deg)}55%{opacity:1;transform:translate(-50%,-12px) scale(1.32) rotate(2deg)}78%{opacity:1;transform:translate(-50%,3px) scale(.96) rotate(-1deg)}100%{opacity:1;transform:translate(-50%,0) scale(1) rotate(0deg)}}
 .ny-gem{display:block;margin:0 auto -8px;width:58px;height:44px;filter:drop-shadow(0 0 12px rgba(125,230,255,.9))}
 .ny-wrap.open .ny-gem{animation:ny-float 2.2s ease-in-out 1.9s infinite alternate}
 @keyframes ny-float{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
-.ny-rbw{font-size:clamp(68px,19vw,96px);line-height:.98;font-weight:900;letter-spacing:.04em;background:linear-gradient(115deg,#ffffff 0%,#bdefff 18%,#5ec8ff 34%,#ffffff 50%,#ffd6f2 66%,#8be9ff 82%,#ffffff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);filter:drop-shadow(0 0 10px rgba(140,225,255,.85))}
-.ny-wrap.open .ny-rbw{animation:ny-shine 2.1s linear 1.4s 2}
+.ny-rbw{font-size:clamp(84px,23vw,118px);line-height:.98;font-weight:900;letter-spacing:.04em;background:linear-gradient(115deg,#ffffff 0%,#bdefff 18%,#5ec8ff 34%,#ffffff 50%,#ffd6f2 66%,#8be9ff 82%,#ffffff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);filter:drop-shadow(0 0 10px rgba(140,225,255,.85))}
+.ny-rbw span{display:inline-block;background:inherit;background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny-wrap.open .ny-rbw span{animation:ny-letter .75s cubic-bezier(.16,1.9,.3,1) both,ny-shine 2.1s linear 1.6s 2}
+.ny-wrap.open .ny-rbw span:nth-child(2){animation-delay:.12s,1.6s}
+.ny-wrap.open .ny-rbw span:nth-child(3){animation-delay:.24s,1.6s}
+@keyframes ny-letter{0%{opacity:0;transform:translateY(70px) scale(.2) rotate(-14deg)}55%{opacity:1;transform:translateY(-14px) scale(1.45) rotate(4deg)}78%{transform:translateY(4px) scale(.92) rotate(-2deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}}
 @keyframes ny-shine{from{background-position:0% 50%}to{background-position:220% 50%}}
 .ny-year{margin-top:4px;font-size:21px;font-weight:900;letter-spacing:.34em;color:#fff;text-shadow:0 0 16px rgba(94,200,255,.95),0 3px 14px rgba(0,0,0,.6)}
 .ny-year span{color:#ffd166}
@@ -54,15 +58,20 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
 .ny-seam{position:absolute;top:26px;left:50%;width:4px;height:170px;z-index:7;transform:translateX(-50%);border-radius:99px;background:linear-gradient(#fff,#ffd166,transparent);opacity:0;box-shadow:0 0 22px #ffd166}
 .ny-wrap.open .ny-seam{animation:ny-seam 1.6s ease-out forwards}
 @keyframes ny-seam{0%{opacity:0}12%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+.ny-flash{position:absolute;left:50%;top:34%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(190,240,255,.85) 32%,transparent 68%);opacity:0;z-index:4;pointer-events:none}
+.ny-wrap.open .ny-flash{animation:ny-flash .85s ease-out .45s forwards}
+@keyframes ny-flash{0%{opacity:0;transform:scale(.3)}22%{opacity:1}100%{opacity:0;transform:scale(4.2)}}
+.ny-wrap.open .ny-scene{animation:ny-shake .45s ease-in-out .5s}
+@keyframes ny-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-2px)}55%{transform:translate(-3px,2px)}80%{transform:translate(2px,1px)}}
 .ny-confetti{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
-.ny-console{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 6px;text-align:center}
-.ny-count{font-size:14px;color:#9aa7c7;font-variant-numeric:tabular-nums}
+.ny-console{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 6px;text-align:center;height:292px;overflow:hidden}
+.ny-count{font-size:14px;color:#9aa7c7;font-variant-numeric:tabular-nums;height:20px;line-height:20px;white-space:nowrap}
 .ny-count b{color:#f5f7ff;font-size:16px}
 .ny-btn{width:140px;height:140px;border-radius:50%;border:9px solid #23272f;background:radial-gradient(circle at 34% 28%,#ffb1a1 0%,#ff4757 34%,#d90429 68%,#8f0f1d 100%);color:#fff;font:inherit;font-size:21px;font-weight:900;letter-spacing:.08em;cursor:pointer;box-shadow:0 11px 0 #650a15,0 22px 34px rgba(0,0,0,.35),inset 0 -14px 24px rgba(0,0,0,.28),inset 0 10px 18px rgba(255,255,255,.35);transition:transform .12s ease,box-shadow .12s ease;text-shadow:0 2px 8px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 .ny-btn:active{transform:translateY(9px);box-shadow:0 2px 0 #650a15,0 10px 20px rgba(0,0,0,.35),inset 0 -10px 20px rgba(0,0,0,.3),inset 0 8px 16px rgba(255,255,255,.3)}
 .ny-wrap.open .ny-btn{background:radial-gradient(circle at 34% 28%,#d9ffd9 0%,#2ed573 38%,#0f9d58 72%,#087f3f 100%);box-shadow:0 11px 0 #065f2e,0 0 42px rgba(46,213,115,.65),inset 0 -14px 24px rgba(0,0,0,.25),inset 0 10px 18px rgba(255,255,255,.4)}
-.ny-hint{font-size:13px;color:#9aa7c7}
-.ny-reset{visibility:hidden;border:1px solid rgba(255,255,255,.18);background:#16203c;color:#f5f7ff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.ny-hint{font-size:13px;color:#9aa7c7;height:20px;line-height:20px;white-space:nowrap;overflow:hidden;max-width:100%}
+.ny-reset{visibility:hidden;height:34px;flex:none;border:1px solid rgba(255,255,255,.18);background:#16203c;color:#f5f7ff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
 .ny-wrap.open .ny-reset{visibility:visible}
 .ny-foot{padding:10px 0 2px;text-align:center;font-size:12px;letter-spacing:.3em;color:#5f6d92}
 </style>
@@ -70,7 +79,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
 <body>
 <div class="ny-wrap" id="nyWrap">
   <div class="ny-scene">
-    <div class="ny-moon"></div>
+    <div class="ny-moon"></div><div class="ny-flash"></div>
     <div class="ny-fw a"></div><div class="ny-fw b"></div><div class="ny-fw c"></div>
     <div class="ny-board">
       <span class="ny-spark" style="left:-34px;top:38px;width:30px;height:30px"></span>
@@ -79,7 +88,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
       <span class="ny-spark" style="right:2px;top:112px;width:27px;height:27px;animation-delay:1.9s"></span>
       <span class="ny-spark" style="left:44%;top:-16px;width:26px;height:26px;animation-delay:2.4s"></span>
       <svg class="ny-gem" viewBox="0 0 100 76" aria-hidden="true"><polygon points="22,8 78,8 96,30 50,72 4,30" fill="#8be9ff"/><polygon points="22,8 40,30 4,30" fill="#ffffff"/><polygon points="22,8 50,30 40,30" fill="#c9f4ff"/><polygon points="22,8 78,8 50,30" fill="#e8fbff"/><polygon points="78,8 96,30 60,30" fill="#ffffff"/><polygon points="78,8 60,30 50,30" fill="#bdefff"/><polygon points="4,30 40,30 50,72" fill="#38b6e8"/><polygon points="40,30 60,30 50,72" fill="#aee9ff"/><polygon points="60,30 96,30 50,72" fill="#1d8fd1"/></svg>
-      <div class="ny-rbw">RBW</div>
+      <div class="ny-rbw"><span>R</span><span>B</span><span>W</span></div>
       <div class="ny-year"><span id="nyYear">2027</span> · RBMIX</div>
     </div>
     <div class="ny-light l"></div><div class="ny-light r"></div>
