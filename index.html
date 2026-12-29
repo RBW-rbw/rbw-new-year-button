@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RBW 跨年按钮 · 按下开启雨棚</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="description" content="按下跨年按钮，球场雨棚打开，钻石 RBW 蹦出来。RBmix">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#f5f7ff;background:radial-gradient(120% 90% at 50% 0%,#1d2c5c 0%,#0a1128 55%,#04060f 100%)}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#f5f7ff;background:radial-gradient(120% 90% at 50% 0%,#1d2c5c 0%,#0a1128 55%,#04060f 100%)}
 .ny-wrap{width:min(560px,100%);background:rgba(13,20,40,.88);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.ny-scene{position:relative;height:min(360px,84vw);min-height:290px;border-radius:17px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#263a73 0%,#101a3a 48%,#050816 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ny-scene{position:relative;height:340px;flex:none;border-radius:17px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#263a73 0%,#101a3a 48%,#050816 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .ny-scene::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#cfe4ff 1px,transparent 1.5px),radial-gradient(circle,#ffe9a8 1px,transparent 1.5px);background-size:83px 61px,127px 89px,173px 113px;background-position:8px 12px,38px 30px,70px 6px;opacity:.75}
 .ny-moon{position:absolute;top:24px;right:34px;width:34px;height:34px;border-radius:50%;background:#f7f3d8;box-shadow:0 0 26px rgba(255,244,190,.85)}
 .ny-board{position:absolute;top:14px;left:50%;z-index:5;text-align:center;opacity:0;transform:translate(-50%,46px) scale(.15) rotate(-7deg);pointer-events:none}
@@ -19,8 +20,8 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
 .ny-gem{display:block;margin:0 auto -8px;width:58px;height:44px;filter:drop-shadow(0 0 12px rgba(125,230,255,.9))}
 .ny-wrap.open .ny-gem{animation:ny-float 2.2s ease-in-out 1.9s infinite alternate}
 @keyframes ny-float{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
-.ny-rbw{font-size:clamp(84px,23vw,118px);line-height:.98;font-weight:900;letter-spacing:.04em;background:linear-gradient(115deg,#ffffff 0%,#bdefff 18%,#5ec8ff 34%,#ffffff 50%,#ffd6f2 66%,#8be9ff 82%,#ffffff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);filter:drop-shadow(0 0 10px rgba(140,225,255,.85))}
-.ny-rbw span{display:inline-block;background:inherit;background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny-rbw{font-size:clamp(92px,25vw,128px);line-height:.98;font-weight:900;letter-spacing:.03em;-webkit-text-stroke:2px rgba(255,255,255,.75);filter:drop-shadow(0 0 16px rgba(140,225,255,.95)) drop-shadow(0 10px 26px rgba(0,0,0,.6))}
+.ny-rbw span{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle at 22% 28%,#ffffff 0 2.2px,transparent 3px),radial-gradient(circle at 68% 18%,#ffffff 0 1.8px,transparent 2.6px),radial-gradient(circle at 42% 62%,#eafcff 0 2.6px,transparent 3.6px),radial-gradient(circle at 82% 74%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 12% 84%,#c9f4ff 0 1.7px,transparent 2.5px),linear-gradient(115deg,#ffffff 0%,#aee9ff 16%,#2fa8e0 34%,#ffffff 50%,#ffd6f2 66%,#5ec8ff 82%,#ffffff 100%);background-size:46px 46px,58px 58px,64px 64px,52px 52px,70px 70px,220% 100%}
 .ny-wrap.open .ny-rbw span{animation:ny-letter .75s cubic-bezier(.16,1.9,.3,1) both,ny-shine 2.1s linear 1.6s 2}
 .ny-wrap.open .ny-rbw span:nth-child(2){animation-delay:.12s,1.6s}
 .ny-wrap.open .ny-rbw span:nth-child(3){animation-delay:.24s,1.6s}
@@ -74,6 +75,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
 .ny-reset{visibility:hidden;height:34px;flex:none;border:1px solid rgba(255,255,255,.18);background:#16203c;color:#f5f7ff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
 .ny-wrap.open .ny-reset{visibility:visible}
 .ny-foot{padding:10px 0 2px;text-align:center;font-size:12px;letter-spacing:.3em;color:#5f6d92}
+@media (max-height:760px){.ny-scene{height:296px}.ny-console{height:262px}.ny-btn{width:118px;height:118px}}
 </style>
 </head>
 <body>
@@ -87,7 +89,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;pa
       <span class="ny-spark" style="left:6px;top:104px;width:24px;height:24px;animation-delay:2.25s"></span>
       <span class="ny-spark" style="right:2px;top:112px;width:27px;height:27px;animation-delay:1.9s"></span>
       <span class="ny-spark" style="left:44%;top:-16px;width:26px;height:26px;animation-delay:2.4s"></span>
-      <svg class="ny-gem" viewBox="0 0 100 76" aria-hidden="true"><polygon points="22,8 78,8 96,30 50,72 4,30" fill="#8be9ff"/><polygon points="22,8 40,30 4,30" fill="#ffffff"/><polygon points="22,8 50,30 40,30" fill="#c9f4ff"/><polygon points="22,8 78,8 50,30" fill="#e8fbff"/><polygon points="78,8 96,30 60,30" fill="#ffffff"/><polygon points="78,8 60,30 50,30" fill="#bdefff"/><polygon points="4,30 40,30 50,72" fill="#38b6e8"/><polygon points="40,30 60,30 50,72" fill="#aee9ff"/><polygon points="60,30 96,30 50,72" fill="#1d8fd1"/></svg>
+      <span class="ny-spark" style="left:2%;top:6px;width:26px;height:26px;animation-delay:1.50s"></span><span class="ny-spark" style="left:16%;top:58px;width:20px;height:20px;animation-delay:1.63s"></span><span class="ny-spark" style="left:30%;top:-8px;width:30px;height:30px;animation-delay:1.76s"></span><span class="ny-spark" style="left:46%;top:66px;width:22px;height:22px;animation-delay:1.89s"></span><span class="ny-spark" style="left:58%;top:-4px;width:26px;height:26px;animation-delay:2.02s"></span><span class="ny-spark" style="left:72%;top:60px;width:20px;height:20px;animation-delay:2.15s"></span><span class="ny-spark" style="left:86%;top:4px;width:32px;height:32px;animation-delay:2.28s"></span><span class="ny-spark" style="left:94%;top:52px;width:22px;height:22px;animation-delay:2.41s"></span><span class="ny-spark" style="left:8%;top:104px;width:20px;height:20px;animation-delay:2.54s"></span><span class="ny-spark" style="left:90%;top:108px;width:24px;height:24px;animation-delay:2.67s"></span><svg class="ny-gem" viewBox="0 0 100 76" aria-hidden="true"><polygon points="22,8 78,8 96,30 50,72 4,30" fill="#8be9ff"/><polygon points="22,8 40,30 4,30" fill="#ffffff"/><polygon points="22,8 50,30 40,30" fill="#c9f4ff"/><polygon points="22,8 78,8 50,30" fill="#e8fbff"/><polygon points="78,8 96,30 60,30" fill="#ffffff"/><polygon points="78,8 60,30 50,30" fill="#bdefff"/><polygon points="4,30 40,30 50,72" fill="#38b6e8"/><polygon points="40,30 60,30 50,72" fill="#aee9ff"/><polygon points="60,30 96,30 50,72" fill="#1d8fd1"/></svg>
       <div class="ny-rbw"><span>R</span><span>B</span><span>W</span></div>
       <div class="ny-year"><span id="nyYear">2027</span> · RBMIX</div>
     </div>
