@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RBW 跨年按钮 · 按下开启雨棚</title>
+<meta name="description" content="按下跨年按钮，球场雨棚打开，钻石 RBW 蹦出来。RBmix">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#f5f7ff;background:radial-gradient(120% 90% at 50% 0%,#1d2c5c 0%,#0a1128 55%,#04060f 100%)}
+.ny-wrap{width:min(560px,100%);background:rgba(13,20,40,.88);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.ny-scene{position:relative;height:min(360px,84vw);min-height:290px;border-radius:17px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#263a73 0%,#101a3a 48%,#050816 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ny-scene::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#cfe4ff 1px,transparent 1.5px),radial-gradient(circle,#ffe9a8 1px,transparent 1.5px);background-size:83px 61px,127px 89px,173px 113px;background-position:8px 12px,38px 30px,70px 6px;opacity:.75}
+.ny-moon{position:absolute;top:24px;right:34px;width:34px;height:34px;border-radius:50%;background:#f7f3d8;box-shadow:0 0 26px rgba(255,244,190,.85)}
+.ny-board{position:absolute;top:14px;left:50%;z-index:5;text-align:center;opacity:0;transform:translate(-50%,46px) scale(.15) rotate(-7deg);pointer-events:none}
+.ny-wrap.open .ny-board{animation:ny-pop 1.05s cubic-bezier(.2,1.55,.36,1) .85s forwards}
+@keyframes ny-pop{0%{opacity:0;transform:translate(-50%,46px) scale(.15) rotate(-7deg)}55%{opacity:1;transform:translate(-50%,-8px) scale(1.18) rotate(2deg)}78%{opacity:1;transform:translate(-50%,3px) scale(.96) rotate(-1deg)}100%{opacity:1;transform:translate(-50%,0) scale(1) rotate(0deg)}}
+.ny-gem{display:block;margin:0 auto -8px;width:58px;height:44px;filter:drop-shadow(0 0 16px rgba(125,230,255,.95)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.ny-wrap.open .ny-gem{animation:ny-float 2.2s ease-in-out 1.9s infinite alternate}
+@keyframes ny-float{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.ny-rbw{font-size:clamp(68px,19vw,96px);line-height:.98;font-weight:900;letter-spacing:.04em;background:linear-gradient(115deg,#ffffff 0%,#bdefff 18%,#5ec8ff 34%,#ffffff 50%,#ffd6f2 66%,#8be9ff 82%,#ffffff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);filter:drop-shadow(0 0 14px rgba(140,225,255,.9)) drop-shadow(0 8px 22px rgba(0,0,0,.55))}
+.ny-wrap.open .ny-rbw{animation:ny-shine 2.1s linear 1.8s infinite}
+@keyframes ny-shine{from{background-position:0% 50%}to{background-position:220% 50%}}
+.ny-year{margin-top:4px;font-size:21px;font-weight:900;letter-spacing:.34em;color:#fff;text-shadow:0 0 16px rgba(94,200,255,.95),0 3px 14px rgba(0,0,0,.6)}
+.ny-year span{color:#ffd166}
+.ny-spark{position:absolute;background:linear-gradient(#fff,#ffe9a8);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;filter:drop-shadow(0 0 9px #fff)}
+.ny-wrap.open .ny-spark{animation:ny-twinkle 1.05s ease-in-out 1.7s infinite alternate}
+@keyframes ny-twinkle{from{opacity:.15;transform:scale(.45) rotate(0deg)}to{opacity:1;transform:scale(1.25) rotate(45deg)}}
+.ny-fw{position:absolute;width:7px;height:7px;border-radius:50%;opacity:0;z-index:1}
+.ny-fw.a{top:82px;left:20%;background:#ffd166;box-shadow:0 -46px #ffd166,33px -33px #ff8fa3,46px 0 #ffd166,33px 33px #7bf1a8,0 46px #ffd166,-33px 33px #4cc9f0,-46px 0 #ffd166,-33px -33px #c77dff}
+.ny-fw.b{top:64px;right:18%;background:#4cc9f0;box-shadow:0 -38px #4cc9f0,27px -27px #fff,38px 0 #ff8fa3,27px 27px #ffd166,0 38px #4cc9f0,-27px 27px #7bf1a8,-38px 0 #fff,-27px -27px #c77dff}
+.ny-fw.c{top:128px;left:47%;background:#ff8fa3;box-shadow:0 -34px #ff8fa3,24px -24px #ffd166,34px 0 #fff,24px 24px #4cc9f0,0 34px #ff8fa3,-24px 24px #7bf1a8,-34px 0 #ffd166,-24px -24px #fff}
+.ny-wrap.open .ny-fw{animation:ny-burst 1.9s ease-out infinite}
+.ny-wrap.open .ny-fw.b{animation-delay:.55s}
+.ny-wrap.open .ny-fw.c{animation-delay:1.1s}
+@keyframes ny-burst{0%{opacity:0;transform:scale(.25)}18%{opacity:1}55%{opacity:1}100%{opacity:0;transform:scale(1.25) translateY(10px)}}
+.ny-light{position:absolute;top:126px;width:52px;height:26px;z-index:3;border-radius:6px;background:radial-gradient(circle,#fff 2.2px,transparent 3px);background-size:13px 13px;background-color:#1c2742;border:2px solid #46557a;opacity:.55;transition:opacity .6s ease .8s}
+.ny-light::after{content:"";position:absolute;left:50%;top:100%;width:5px;height:92px;background:#2b3857;transform:translateX(-50%)}
+.ny-light.l{left:18px;transform:rotate(10deg)}
+.ny-light.r{right:18px;transform:rotate(-10deg)}
+.ny-wrap.open .ny-light{opacity:1;box-shadow:0 0 34px rgba(255,255,220,.9)}
+.ny-bowl{position:absolute;left:4%;right:4%;bottom:24px;height:156px;border-radius:50%;z-index:4;background:radial-gradient(ellipse at 50% 46%,#35b463 0 31%,#eaf7ee 32% 34%,#31415f 35% 55%,#141e35 56% 72%,#0a1122 73%);box-shadow:0 22px 38px rgba(0,0,0,.55),inset 0 10px 22px rgba(255,255,255,.14)}
+.ny-bowl::before{content:"";position:absolute;inset:9% 5%;border-radius:50%;background-image:radial-gradient(circle,rgba(255,255,255,.75) 1px,transparent 1.7px),radial-gradient(circle,rgba(255,209,102,.8) 1px,transparent 1.7px);background-size:17px 11px,23px 13px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 44% 72%,transparent 73%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 44% 72%,transparent 73%)}
+.ny-field{position:absolute;left:27%;right:27%;top:31%;height:42%;border:2px solid rgba(255,255,255,.85);border-radius:50%}
+.ny-field::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.85);transform:translateX(-50%)}
+.ny-field::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;border:2px solid rgba(255,255,255,.85);border-radius:50%;transform:translate(-50%,-50%)}
+.ny-roof{position:absolute;top:24px;width:47%;height:178px;z-index:6;transition:transform 2.5s cubic-bezier(.22,1,.36,1);background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 28px),repeating-linear-gradient(0deg,rgba(10,18,36,.16) 0 2px,transparent 2px 34px),linear-gradient(180deg,#e3eaf4 0%,#93a3ba 48%,#53637e 100%);box-shadow:0 18px 34px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.8)}
+.ny-roof.left{left:3.5%;border-radius:190px 14px 22px 22px/160px 14px 22px 22px;transform-origin:0 100%}
+.ny-roof.right{right:3.5%;border-radius:14px 190px 22px 22px/14px 160px 22px 22px;transform-origin:100% 100%}
+.ny-roof::after{content:"";position:absolute;bottom:10px;left:8%;right:8%;height:8px;border-radius:99px;background:rgba(20,30,52,.45)}
+.ny-wrap.open .ny-roof.left{transform:translateX(-76%) rotate(-9deg)}
+.ny-wrap.open .ny-roof.right{transform:translateX(76%) rotate(9deg)}
+.ny-seam{position:absolute;top:26px;left:50%;width:4px;height:170px;z-index:7;transform:translateX(-50%);border-radius:99px;background:linear-gradient(#fff,#ffd166,transparent);opacity:0;box-shadow:0 0 22px #ffd166}
+.ny-wrap.open .ny-seam{animation:ny-seam 2.5s ease-out forwards}
+@keyframes ny-seam{0%{opacity:0}12%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+.ny-confetti{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.ny-console{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 6px;text-align:center}
+.ny-count{font-size:14px;color:#9aa7c7;font-variant-numeric:tabular-nums}
+.ny-count b{color:#f5f7ff;font-size:16px}
+.ny-btn{width:140px;height:140px;border-radius:50%;border:9px solid #23272f;background:radial-gradient(circle at 34% 28%,#ffb1a1 0%,#ff4757 34%,#d90429 68%,#8f0f1d 100%);color:#fff;font:inherit;font-size:21px;font-weight:900;letter-spacing:.08em;cursor:pointer;box-shadow:0 11px 0 #650a15,0 22px 34px rgba(0,0,0,.35),inset 0 -14px 24px rgba(0,0,0,.28),inset 0 10px 18px rgba(255,255,255,.35);transition:transform .12s ease,box-shadow .12s ease;text-shadow:0 2px 8px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.ny-btn:active{transform:translateY(9px);box-shadow:0 2px 0 #650a15,0 10px 20px rgba(0,0,0,.35),inset 0 -10px 20px rgba(0,0,0,.3),inset 0 8px 16px rgba(255,255,255,.3)}
+.ny-wrap.open .ny-btn{background:radial-gradient(circle at 34% 28%,#d9ffd9 0%,#2ed573 38%,#0f9d58 72%,#087f3f 100%);box-shadow:0 11px 0 #065f2e,0 0 42px rgba(46,213,115,.65),inset 0 -14px 24px rgba(0,0,0,.25),inset 0 10px 18px rgba(255,255,255,.4)}
+.ny-hint{font-size:13px;color:#9aa7c7}
+.ny-reset{display:none;border:1px solid rgba(255,255,255,.18);background:#16203c;color:#f5f7ff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.ny-wrap.open .ny-reset{display:inline-block}
+.ny-foot{padding:10px 0 2px;text-align:center;font-size:12px;letter-spacing:.3em;color:#5f6d92}
+</style>
+</head>
+<body>
+<div class="ny-wrap" id="nyWrap">
+  <div class="ny-scene">
+    <div class="ny-moon"></div>
+    <div class="ny-fw a"></div><div class="ny-fw b"></div><div class="ny-fw c"></div>
+    <div class="ny-board">
+      <span class="ny-spark" style="left:-34px;top:38px;width:30px;height:30px"></span>
+      <span class="ny-spark" style="right:-38px;top:30px;width:36px;height:36px;animation-delay:2s"></span>
+      <span class="ny-spark" style="left:6px;top:104px;width:24px;height:24px;animation-delay:2.25s"></span>
+      <span class="ny-spark" style="right:2px;top:112px;width:27px;height:27px;animation-delay:1.9s"></span>
+      <span class="ny-spark" style="left:44%;top:-16px;width:26px;height:26px;animation-delay:2.4s"></span>
+      <svg class="ny-gem" viewBox="0 0 100 76" aria-hidden="true"><polygon points="22,8 78,8 96,30 50,72 4,30" fill="#8be9ff"/><polygon points="22,8 40,30 4,30" fill="#ffffff"/><polygon points="22,8 50,30 40,30" fill="#c9f4ff"/><polygon points="22,8 78,8 50,30" fill="#e8fbff"/><polygon points="78,8 96,30 60,30" fill="#ffffff"/><polygon points="78,8 60,30 50,30" fill="#bdefff"/><polygon points="4,30 40,30 50,72" fill="#38b6e8"/><polygon points="40,30 60,30 50,72" fill="#aee9ff"/><polygon points="60,30 96,30 50,72" fill="#1d8fd1"/></svg>
+      <div class="ny-rbw">RBW</div>
+      <div class="ny-year"><span id="nyYear">2027</span> · RBMIX</div>
+    </div>
+    <div class="ny-light l"></div><div class="ny-light r"></div>
+    <div class="ny-bowl"><div class="ny-field"></div></div>
+    <div class="ny-roof left"></div><div class="ny-roof right"></div>
+    <div class="ny-seam"></div>
+    <div class="ny-confetti" id="nyConfetti"></div>
+  </div>
+  <div class="ny-console">
+    <div class="ny-count" id="nyCount">正在计算跨年倒计时…</div>
+    <button class="ny-btn" id="nyBtn" type="button">按下跨年</button>
+    <div class="ny-hint" id="nyHint">按下之后，雨棚打开，钻石 RBW 直接蹦出来</div>
+    <button class="ny-reset" id="nyReset" type="button">合上雨棚，再来一次</button>
+  </div>
+  <div class="ny-foot">RBW · RBMIX</div>
+</div>
+<script>
+(function(){
+  var wrap=document.getElementById('nyWrap'),btn=document.getElementById('nyBtn'),reset=document.getElementById('nyReset'),hint=document.getElementById('nyHint'),count=document.getElementById('nyCount'),yearEl=document.getElementById('nyYear'),confettiBox=document.getElementById('nyConfetti');
+  var open=false;
+  function target(){var now=new Date();var t=new Date(now.getFullYear(),0,1,0,0,0);if(now>=t)t=new Date(now.getFullYear()+1,0,1,0,0,0);return t;}
+  var goal=target();yearEl.textContent=goal.getFullYear();
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){var diff=Math.max(0,goal-new Date());var d=Math.floor(diff/86400000);var h=Math.floor(diff%86400000/3600000);var m=Math.floor(diff%3600000/60000);var s=Math.floor(diff%60000/1000);count.innerHTML='距离 <b>'+goal.getFullYear()+'</b> 还有 <b>'+d+' 天 '+pad(h)+':'+pad(m)+':'+pad(s)+'</b>';}
+  tick();setInterval(tick,1000);
+  function render(){wrap.classList.toggle('open',open);btn.textContent=open?goal.getFullYear()+' 开启':'按下跨年';hint.textContent=open?'钻石 RBW 已蹦出来，闪到晃眼':'按下之后，雨棚打开，钻石 RBW 直接蹦出来';}
+  function confetti(){var colors=['#ffd166','#ef476f','#06d6a0','#4cc9f0','#ffffff','#c77dff','#8be9ff'];for(var i=0;i<90;i++){var p=document.createElement('div');var w=6+Math.random()*7;var gem=i%4===0;p.style.cssText='position:absolute;top:-24px;left:'+(Math.random()*100)+'%;width:'+w+'px;height:'+(gem?w:w*1.7)+'px;border-radius:2px;background:'+(gem?'linear-gradient(135deg,#fff,#8be9ff 55%,#1d8fd1)':colors[i%colors.length])+(gem?';clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)':'');confettiBox.appendChild(p);var x=(Math.random()-0.5)*190;var r=(Math.random()-0.5)*900;var anim=p.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+x+'px,440px) rotate('+r+'deg)',opacity:0.95}],{duration:2300+Math.random()*1400,delay:Math.random()*500,easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'});anim.onfinish=(function(el){return function(){el.remove();};})(p);}}
+  function chime(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=new AC();var notes=[523.25,659.25,783.99,1046.5,1318.5];notes.forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;var t=ctx.currentTime+0.65+i*0.11;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.6);});}catch(e){}}
+  btn.addEventListener('click',function(){if(open)return;open=true;render();setTimeout(confetti,650);chime();if(navigator.vibrate)navigator.vibrate([60,40,140]);});
+  reset.addEventListener('click',function(){open=false;render();});
+  render();
+})();
+</script>
+</body>
+</html>
